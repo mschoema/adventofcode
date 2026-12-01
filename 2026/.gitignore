@@ -1,0 +1,15 @@
+# The top-level .gitignore drops files without an extension
+!Makefile
+
+# Build output
+*.o
+*.so
+*.dylib
+*.bc
+.installed
+
+# Regression test output
+/results/
+/regression.diffs
+/regression.out
+/log/

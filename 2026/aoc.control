@@ -1,0 +1,4 @@
+comment = 'Advent of Code 2026, solved with PostgreSQL extensibility'
+default_version = '1.0'
+module_pathname = '$libdir/aoc'
+relocatable = true
