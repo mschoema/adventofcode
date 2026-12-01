@@ -11,3 +11,8 @@ CREATE EXTENSION aoc;
  186276
 (1 row)
 
+ part2  
+--------
+ 193050
+(1 row)
+
