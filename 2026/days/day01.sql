@@ -8,28 +8,26 @@
 CREATE TEMP TABLE input (n int GENERATED ALWAYS AS IDENTITY, line text);
 COPY input (line) FROM :'filename' (FORMAT csv, DELIMITER E'\x01', QUOTE E'\x02');
 
-CREATE TEMP TABLE data (id) AS (
-	SELECT line::bigint FROM input
+CREATE TEMP TABLE counts (id, c) AS (
+	SELECT line::bigint, count(*)
+	FROM input
+	GROUP BY 1
 );
 
--- Placeholder: replace with the real query.
-WITH t(id, c) AS (
-	SELECT id, count(*)
-	FROM data
-	GROUP BY id
-	ORDER BY count(*) DESC
+WITH t(id) AS (
+	SELECT id
+	FROM counts
+	ORDER BY c DESC
 	LIMIT 3
 )
-SELECT product(id) as part1
+SELECT product(id) AS part1
 FROM t;
 
-
-WITH t(id, c) AS (
-	SELECT id, count(*)
-	FROM data
-	GROUP BY id
-	ORDER BY count(*)
+WITH t(id) AS (
+	SELECT id
+	FROM counts
+	ORDER BY c
 	LIMIT 3
 )
-SELECT product(id) as part2
+SELECT product(id) AS part2
 FROM t;
